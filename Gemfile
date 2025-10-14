@@ -1,56 +1,59 @@
 source "https://rubygems.org"
 
-# Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
+# Rails framework
 gem "rails", "~> 8.0.2", ">= 8.0.2.1"
 
 # The modern asset pipeline for Rails
 gem "propshaft"
 
-# Use PostgreSQL as the database for Active Record
-gem "pg", "~> 1.6"
+# ✅ Use SQLite (stable version for Windows/Ruby 3.4)
 
-# Use the Puma web server
+# gem "sqlite3", "~> 2.1"
+gem 'pg'
+
+
+
+# Web server
 gem "puma", ">= 5.0"
 
-# Use JavaScript with ESM import maps
+# JavaScript and frontend tools
 gem "importmap-rails"
-
-# Hotwire's SPA-like page accelerator
 gem "turbo-rails"
-
-# Hotwire's modest JavaScript framework
 gem "stimulus-rails"
 
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
+# Timezone info for Windows
 gem "tzinfo-data", platforms: %i[windows jruby]
 
-# Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
+# Background jobs, caching, and Action Cable
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
 
-# Reduces boot times through caching; required in config/boot.rb
+# Faster boot times via caching
 gem "bootsnap", require: false
 
-# Deploy this application anywhere as a Docker container
+# Deployment and optimization tools
 gem "kamal", require: false
-
-# Add HTTP asset caching/compression and X-Sendfile acceleration to Puma
 gem "thruster", require: false
 
+# Authentication
+gem "devise", "~> 4.9"
+
 group :development, :test do
-  # Debugging on Windows/MRI
+  # Debugging for Windows/MRI Ruby
   gem "debug", platforms: %i[mri windows], require: "debug/prelude"
 
-  # Static analysis for security vulnerabilities
+  # Security checks
   gem "brakeman", require: false
 
-  # Omakase Ruby styling
+  # Ruby/Rails style guide
   gem "rubocop-rails-omakase", require: false
 end
+gem 'fiddle'
+
 
 group :development do
-  # Use console on exception pages
+  # In-browser console for debugging
   gem "web-console"
 end
 
@@ -60,10 +63,14 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "devise", "~> 4.9"
-
-# ✅ Production-only gems
 group :production do
-  gem "uglifier" # for JavaScript compression (optional but useful)
-  gem "rack-cors", require: "rack/cors" # if you plan to allow external API requests
+  # Minify JS and handle CORS
+  gem "uglifier"
+  gem "rack-cors", require: "rack/cors"
+end
+
+group :development, :test do
+  gem 'rspec-rails'
+  gem 'factory_bot_rails'
+  gem 'faker'
 end

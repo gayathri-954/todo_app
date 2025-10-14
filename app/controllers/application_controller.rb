@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::Base
-  # Require users to be logged in for everything
   before_action :authenticate_user!
+  
+  # Disable CSRF only for JSON (Postman / API testing)
+  protect_from_forgery unless: -> { request.format.json? }
 end
