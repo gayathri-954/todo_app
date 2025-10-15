@@ -38,6 +38,10 @@ gem "thruster", require: false
 
 # Authentication
 gem "devise", "~> 4.9"
+gem 'devise_token_auth'
+gem 'omniauth'
+
+
 
 group :development, :test do
   # Debugging for Windows/MRI Ruby

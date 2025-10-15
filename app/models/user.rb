@@ -1,9 +1,11 @@
-class User < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+# app/models/user.rb
+class User < ActiveRecord::Base
+  # Include default devise modules.
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
-  # Association with Todo
+  include DeviseTokenAuth::Concerns::User
+
+  # Associations
   has_many :todos, dependent: :destroy
 end
